@@ -1,0 +1,40 @@
+# --- Node.js / Bun / Vite ---
+node_modules/
+.vite/
+dist/
+dist-electron/
+*.tsbuildinfo
+
+# --- Rust / WASM / Trunk ---
+# Root target directory (if any)
+target/
+# Frontend specific target and distribution
+frontend/target/
+frontend/dist/
+
+# --- OS / IDE ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.user
+
+# --- Environment / Logs ---
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+bun.lockb # Optional: some teams prefer to ignore the bun lockfile, but usually kept.
+
+# --- System/Temp ---
+tmp/
+.cache/
