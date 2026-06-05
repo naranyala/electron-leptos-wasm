@@ -3,22 +3,24 @@ import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import fs from 'node:fs'
+import { logger } from './utils/logger';
+import { configManager } from './utils/config';
+import { Paths } from './utils/paths';
 
 const require = createRequire(import.meta.url)
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 // --- GLOBAL ERROR HANDLING ---
 process.on('uncaughtException', (error) => {
-    console.error('❌ UNCAUGHT EXCEPTION:', error);
-    // In a real app, you'd write this to a log file or send to a crash reporter
+    logger.error('❌ UNCAUGHT EXCEPTION:', error);
 });
 
 process.on('unhandledRejection', (reason, promise) => {
-    console.error('⚠️ UNHANDLED REJECTION at:', promise, 'reason:', reason);
+    logger.warn('⚠️ UNHANDLED REJECTION at:', promise, 'reason:', reason);
 });
 // ----------------------------
 
-process.env.APP_ROOT = path.join(__dirname, '..')
+process.env.APP_ROOT = Paths.root
 
 // The built directory structure
 //
